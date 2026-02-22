@@ -3,23 +3,32 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 import 'core/errors/network_listner.dart';
 import 'core/network/gemini_service.dart';
+
 import 'features/chatbot/presentation/screens/chat_bloc.dart';
+import 'features/chatbot/data/repo_impl/Chat_repoImpl.dart';
+import 'features/chatbot/domain/usecse/chat_usecase.dart';
+
 import 'features/home/data/datasources/HomeremoteDataSource_Imp.dart';
 import 'features/home/data/repositories/Homerepository_impl.dart';
 import 'features/home/domain/usecase/categoryUsecase.dart';
 import 'features/home/domain/usecase/get_meal_Usecase.dart';
 import 'features/home/presentation/Bloc/home_bloc.dart';
 import 'features/home/presentation/pages/home_page.dart';
+
 import 'features/Discription/data/repositories/repo_ipml.dart';
 import 'features/Discription/domain/usecase/usecase.dart';
 import 'features/Discription/presentation/bloc/dicription_bloc.dart';
-import 'features/chatbot/data/repo_impl/Chat_repoImpl.dart';
-import 'features/chatbot/domain/usecse/chat_usecase.dart';
 
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
+  /// 🔐 Load .env before app starts
+  await dotenv.load(fileName: ".env");
+
   runApp(const MyApp());
 }
 
@@ -58,6 +67,7 @@ class MyApp extends StatelessWidget {
             textTheme: GoogleFonts.poppinsTextTheme(),
           ),
 
+          /// 🌐 Global Internet Listener
           builder: (context, child) {
             return NetworkListener(
               child: child!,

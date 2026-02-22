@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 
 class GeminiService {
 
-  final String apiKey = "AIzaSyABcHlFxcf47nCYSvF6jDA50uvPViMttmg";
+  final String apiKey = dotenv.env['GEMINI_API_KEY']!;
 
 
   Future<String> getRecipeResponse(String userMessage) async {
@@ -35,7 +36,8 @@ class GeminiService {
         ]
       }),
     );
-
+    print(response.statusCode);
+    print(response.body);
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       return data['candidates'][0]['content']['parts'][0]['text'];
